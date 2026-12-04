@@ -2,11 +2,11 @@ import secrets
 import string
 
 
-def generate_password():
+def generate_password(length):
     characters = string.ascii_letters
     password = ""
 
-    for i in range(16):
+    for i in range(length):
         password += secrets.choice(characters)
 
     return password
@@ -14,7 +14,8 @@ def generate_password():
 
 def main():
     print("Random Password Generator")
-    print(generate_password())
+    length = int(input("Enter password length: "))
+    print(generate_password(length))
 
 
 if __name__ == "__main__":
