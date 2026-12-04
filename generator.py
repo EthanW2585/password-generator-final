@@ -26,7 +26,14 @@ def main():
     include_numbers = input("Include numbers? (y/n): ").lower() == "y"
     include_symbols = input("Include special characters? (y/n): ").lower() == "y"
 
-    print(generate_password(length, include_numbers, include_symbols))
+    count = int(input("How many passwords? (1-10): "))
+
+    if count < 1 or count > 10:
+        print("You must generate between 1 and 10 passwords.")
+        return
+
+    for i in range(count):
+        print(f"{i + 1}. {generate_password(length, include_numbers, include_symbols)}")
 
 
 if __name__ == "__main__":
